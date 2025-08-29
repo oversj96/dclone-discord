@@ -72,9 +72,10 @@ if not DCLONE_DISCORD_TOKEN or DCLONE_DISCORD_CHANNEL_ID == 0:
     exit(1)
 
 # DCLONE_D2RW_CONTACT must be an email address
-if not match(r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$', DCLONE_D2RW_CONTACT):
-    print('Error: DCLONE_D2RW_CONTACT must be an email address.')
-    DCLONE_D2RW_CONTACT = None
+if DCLONE_D2RW_CONTACT:
+    if not match(r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$', DCLONE_D2RW_CONTACT):
+        print('Error: DCLONE_D2RW_CONTACT must be an email address.')
+        DCLONE_D2RW_CONTACT = None
 
 
 class D2RuneWizardClient:
