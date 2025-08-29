@@ -71,7 +71,7 @@ if not DCLONE_DISCORD_TOKEN or DCLONE_DISCORD_CHANNEL_ID == 0:
     print('Please set DCLONE_DISCORD_TOKEN and DCLONE_DISCORD_CHANNEL_ID in your environment.')
     exit(1)
 
-# DCLONE_D2RW_CONTACT must be an email address
+# If set, DCLONE_D2RW_CONTACT must be an email address
 if DCLONE_D2RW_CONTACT and not match(r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$', DCLONE_D2RW_CONTACT):
         print('Error: DCLONE_D2RW_CONTACT must be an email address.')
         DCLONE_D2RW_CONTACT = None
